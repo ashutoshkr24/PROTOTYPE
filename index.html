@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENTINEL | Urban Intelligence Platform</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass">
+            <div class="logo">
+                <i class="ri-eye-2-line"></i>
+                <span>SENTINEL</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-item active" title="Dashboard">
+                    <i class="ri-dashboard-3-line"></i>
+                </a>
+                <a href="#" class="nav-item" title="Live Map">
+                    <i class="ri-map-pin-line"></i>
+                </a>
+                <a href="#" class="nav-item" title="Cameras">
+                    <i class="ri-camera-lens-line"></i>
+                </a>
+                <a href="#" class="nav-item" title="Analytics">
+                    <i class="ri-bar-chart-groupped-line"></i>
+                </a>
+                <a href="#" class="nav-item" title="Archive">
+                    <i class="ri-database-2-line"></i>
+                </a>
+            </div>
+            <div class="nav-bottom">
+                <a href="#" class="nav-item" title="Settings">
+                    <i class="ri-settings-4-line"></i>
+                </a>
+                <a href="#" class="nav-item logout" title="Logout">
+                    <i class="ri-logout-box-r-line"></i>
+                </a>
+            </div>
+        </nav>
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar glass">
+                <div class="status-indicator">
+                    <span class="status-dot pulse"></span>
+                    <span class="status-text">SYSTEM ONLINE // MONITORING ACTIVE</span>
+                </div>
+                
+                <div class="top-actions">
+                    <div class="search-box">
+                        <i class="ri-search-line"></i>
+                        <input type="text" placeholder="Search cam ID, location, or event...">
+                    </div>
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i class="ri-notification-3-line"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="avatar">OP</div>
+                        <div class="user-info">
+                            <span class="name">Operator 7</span>
+                            <span class="role">Level 4 Clearance</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- Main Map / Visualizer -->
+                <section class="grid-item map-section glass">
+                    <div class="section-header">
+                        <h2><i class="ri-global-line"></i> Live Geo-Spatial View</h2>
+                        <div class="map-controls">
+                            <button class="control-btn active">Sat</button>
+                            <button class="control-btn">Map</button>
+                            <button class="control-btn">Heat</button>
+                        </div>
+                    </div>
+                    <div class="map-viewport" id="map-viewport">
+                        <!-- Simulated Map Elements -->
+                        <div class="map-placeholder">
+                            <div class="grid-lines"></div>
+                            <div class="radar-sweep"></div>
+                            <!-- Hotspots will be injected here JS -->
+                        </div>
+                    </div>
+                    <div class="map-overlay-stats">
+                        <div class="stat-pill">
+                            <span class="label">Active Units</span>
+                            <span class="value">1,204</span>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="label">Coverage</span>
+                            <span class="value">94%</span>
+                        </div>
+                    </div>
+                </section>
+                <!-- Intelligence Feed / Alerts -->
+                <section class="grid-item alerts-section glass">
+                    <div class="section-header">
+                        <h2><i class="ri-alarm-warning-line"></i> Priority Alerts</h2>
+                        <button class="icon-btn small"><i class="ri-filter-3-line"></i></button>
+                    </div>
+                    <div class="alerts-list" id="alerts-list">
+                        <!-- Alert Items injected via JS -->
+                    </div>
+                </section>
+                <!-- Live Feeds Row -->
+                <section class="grid-item feeds-section glass">
+                    <div class="section-header">
+                        <h2><i class="ri-movie-line"></i> Active Anomalies (Live)</h2>
+                        <div class="feed-controls">
+                            <button class="text-btn">View All</button>
+                        </div>
+                    </div>
+                    <div class="video-grid" id="video-grid">
+                        <!-- Video placeholders injected via JS -->
+                    </div>
+                </section>
+                <!-- System Health / Analytics -->
+                <section class="grid-item stats-section glass">
+                    <div class="section-header">
+                        <h2><i class="ri-pulse-line"></i> System Health</h2>
+                    </div>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="chart-circle" style="--p:88; --c:#00f2ea;">
+                                <span>88%</span>
+                            </div>
+                            <span class="stat-label">Efficiency</span>
+                        </div>
+                        <div class="stat-card">
+                            <div class="chart-circle" style="--p:12; --c:#ff2a6d;">
+                                <span>12%</span>
+                            </div>
+                            <span class="stat-label">Load</span>
+                        </div>
+                        <div class="stat-card">
+                            <div class="chart-circle" style="--p:99; --c:#00f2ea;">
+                                <span>99%</span>
+                            </div>
+                            <span class="stat-label">Uptime</span>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-item">
+                            <span class="muted">Storage</span>
+                            <span class="bright">4.2 PB / 5.0 PB</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="muted">Bandwidth</span>
+                            <span class="bright">1.2 Gbps</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <!-- Modal for Detailed Event View -->
+    <div class="modal overlay hidden" id="event-modal">
+        <div class="modal-content glass">
+            <div class="modal-header">
+                <h3 id="modal-title">Event #XJ-9292</h3>
+                <button class="icon-btn close-modal"><i class="ri-close-line"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="event-video-placeholder">
+                    <span>Replay Footage</span>
+                    <i class="ri-play-circle-line"></i>
+                </div>
+                <div class="event-details">
+                    <p><strong>Type:</strong> Traffic Congestion / Accident Risk</p>
+                    <p><strong>Location:</strong> Sector 4, Intersection 9</p>
+                    <p><strong>Time:</strong> 09:42:15 AM</p>
+                    <p><strong>Confidence:</strong> 94%</p>
+                    <div class="tags">
+                        <span class="tag">Traffic</span>
+                        <span class="tag critical">High Priority</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary">Ignore</button>
+                <button class="btn btn-primary">Dispatch Unit</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
